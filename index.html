@@ -7904,7 +7904,10 @@ function startQuiz(gid, sid, mNum){
   var s = SUBJECTS[sid];
   var raw = buildQuestions(gid, sid, mNum);
   if(raw.length === 0){ openSubject(gid, sid); return; }
-  curQs = raw.map(function(q){ return Object.assign({}, q, {sopts: shuffle(q.options)}); });
+  curQs = raw.map(function(q){
+    var shuffled = shuffle(q.options);
+    return Object.assign({}, q, { options: shuffled, sopts: shuffled });
+  });
   idx = 0; score = 0; hist = [];
   document.getElementById('quizTitle').textContent = s.name + ' — ' + g.name + ' — نموذج (' + mNum + ')';
   showView('quiz');
